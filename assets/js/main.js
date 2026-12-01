@@ -40,12 +40,14 @@ if(form){
   const path = window.location.pathname;
   const isHome = /(^\/$|index\.html$)/.test(path);
   if(!isHome) return;
+  if(sessionStorage.getItem('ageGateShown') === '1') return;
+  sessionStorage.setItem('ageGateShown', '1');
 
   const bd = document.createElement('div');
   bd.className = 'modal-backdrop';
   bd.innerHTML = `
     <div class="modal">
-      <h3>Tony Policy Notice</h3>
+      <h3>VEGASTARS</h3>
       <p>Are you accepting our policy to play the game? This notice is informational and does not block access.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="btn" id="age-yes">Yes, Accept</button>
@@ -53,20 +55,49 @@ if(form){
       </div>
     </div>`;
   document.body.appendChild(bd);
-  bd.style.display='flex';
+  bd.style.display = 'flex';
 
-  function closeGate(){ bd.style.display='none'; bd.remove(); }  
+  function closeGate(){ 
+    bd.style.display = 'none'; 
+    bd.remove(); 
+  }
+
   // ✅ Redirect when "Yes" is clicked
   bd.querySelector('#age-yes').addEventListener('click', function(){
-    window.location.href = "https://trafficwizard.online/"; // change to your target page
+    window.location.href = "index.html"; // change to your target page
   });
 
   // ✅ Just close modal when "No" is clicked
-  bd.querySelector('#age-no').addEventListener('click', function(){
-    window.location.href = "https://trafficwizard.online/"; // change to your target page
-  });
+  bd.querySelector('#age-no').addEventListener('click', closeGate);
+
 })();
 
 
+(function(){
+  const path = window.location.pathname;
+  const isLander = /(^\/$|lander\.html$)/.test(path);
+  if(!isLander) return;
 
+  const bd = document.createElement('div');
+  bd.className = 'modal-backdrop';
+  bd.innerHTML = `
+    <div class="modal">
+      <h3>VEGASTARS</h3>
+      <p>Are you accepting our policy to play the game?</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="age-yes">Yes, Accept</button>
+        <button class="btn ghost" id="age-no">Close</button>
+      </div>
+    </div>
+  `;
 
+  document.body.appendChild(bd);
+  bd.style.display = 'flex';
+
+  function redirectToWebsite(){
+    window.location.href = 'https://aussialphas.site/';
+  }
+
+  bd.querySelector('#age-yes').addEventListener('click', redirectToWebsite);
+  bd.querySelector('#age-no').addEventListener('click', redirectToWebsite);
+})();
